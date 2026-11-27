@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#082b3b">
+<title>DAICO | اكتشف اهتماماتك</title>
+<meta name="description" content="اختر شخصيتك، ادخل مقر DAICO وجرّب مهام قصيرة لاكتشاف اهتماماتك التقنية.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+<canvas id="scene" width="960" height="540" aria-label="مقر DAICO وشخصيتك"></canvas>
+<header id="topbar"><span class="wordmark"><img src="assets/logo.png" alt="شعار DAICO"><span>DAICO</span></span><div class="tools"><button id="sound" aria-label="تشغيل الصوت" title="الصوت">الصوت مغلق</button><button id="home">المقر</button></div></header>
+<div id="status" role="status"></div>
+<section id="selection" class="overlay">
+<div class="panel selection-panel">
+<div class="eyebrow">أهلًا في DAICO</div><h1>كل اهتمام يبدأ بتجربة</h1><p>اختر شخصيتك وادخل المقر.</p>
+<div class="characters">
+<button class="character" data-character="m"><img src="assets/m-front-0.png" alt="رجل بثوب أبيض وشماغ أحمر"><span>رجل</span></button>
+<button class="character" data-character="f"><img src="assets/f-front-0.png" alt="امرأة بعباية وحجاب أسود"><span>امرأة</span></button>
+</div>
+<div id="loading" role="status">جارٍ تجهيز المقر…</div>
+</div>
+</section>
+<div id="tour-controls" hidden>
+<div class="direction-pad" role="group" aria-label="تحريك الشخصية">
+<button data-move="up" class="move-up" aria-label="تحريك للأعلى">فوق</button>
+<button data-move="left" class="move-left" aria-label="تحريك لليسار">يسار</button>
+<button data-move="down" class="move-down" aria-label="تحريك للأسفل">تحت</button>
+<button data-move="right" class="move-right" aria-label="تحريك لليمين">يمين</button>
+</div>
+<div class="interaction-controls"><button id="interact" class="primary" disabled>اقترب من الباب</button><span>الأسهم أو WASD للحركة · E للتفاعل</span></div>
+</div>
+<section id="terminal" class="overlay" hidden>
+<div class="panel terminal-panel">
+<img src="assets/logo.png" class="brand-emblem" alt="شعار DAICO">
+<div class="eyebrow">مساحة لاكتشافك</div><h1>وش الشي اللي يشدّك؟</h1>
+<p>جرّب ثلاث مهام من اختيارك. كل اختيار يكشف لنا أكثر عن اهتماماتك.</p>
+<button class="primary" id="begin">ابدأ التجربة</button>
+</div></section>
+<section id="lab" class="overlay lab-overlay" hidden>
+<div class="workspace">
+<div class="lab-header"><div><span class="eyebrow">داخل شاشة DAICO</span><h1 id="lab-title">اختر مهمتك</h1></div><div class="progress" aria-label="تقدم المهام"><i></i><i></i><i></i><span id="progress-label">٠ من ٣</span></div></div>
+<div id="task-picker"></div>
+<div id="task-body" hidden></div>
+<div id="task-footer" hidden><button id="back-tasks" class="subtle">تغيير المهمة</button><button id="complete" class="primary" disabled>أكمل المهمة</button></div>
+</div></section>
+<section id="results" class="overlay" hidden><div class="panel results-panel"><div class="eyebrow">من تجربتك في DAICO</div><h1>هذي اهتماماتك الأقرب</h1><p id="result-intro"></p><div id="interest-list"></div><h2>فرص قد تناسبك</h2><p class="muted">محتوى توضيحي للمعاينة. تُربط هنا فعاليات DAICO الفعلية والاستشاريون بعد إضافتهم.</p><div id="recommendations"></div><div class="result-actions"><button class="primary" id="explore-more">جرّب مجالًا ثانيًا</button><button class="subtle" id="restart">ابدأ من جديد</button></div></div></section>
+<dialog id="reset-dialog"><h2>تبدأ تجربة جديدة؟</h2><p>تقدر تختار شخصية ثانية وتجرب مهام مختلفة.</p><div class="dialog-actions"><button id="cancel-reset" class="subtle">كمل تجربتي</button><button id="confirm-reset" class="primary">ابدأ من جديد</button></div></dialog>
+</main>
+<script src="app.js"></script>
+</body></html>
